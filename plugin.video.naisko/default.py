@@ -51,7 +51,7 @@ def send_to_sentry(data):
 
 
 def get_sentry_data(mode, level, tags={}, extra={}):
-    kodi_os_version_info = xbmc.getInfoLabel('System.OSVersionInfo')
+    tags['kodi_os_version_info'] = xbmc.getInfoLabel('System.OSVersionInfo')
     tags['kodi_friendly_name'] = xbmc.getInfoLabel('System.FriendlyName')
     tags['kodi_build_version'] = xbmc.getInfoLabel('System.BuildVersion')
     tags['kodi_build_date'] = xbmc.getInfoLabel('System.BuildDate')
